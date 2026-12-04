@@ -34,6 +34,8 @@ def idxstrip(opstr):
         return ","+m.group(1)+m.group(2)+")"
     return re.sub(r",([da])([0-7])\.w\)",fix,opstr)
 def norm(mnem,opstr):
+    if mnem=="illegal":
+        return "illegal",""
     base=mnem.split(".")[0]
     if base in BITMEM:
         parts=opstr.split(",",1)

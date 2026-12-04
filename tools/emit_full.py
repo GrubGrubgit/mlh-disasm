@@ -8,6 +8,20 @@ for i in range(0,0x100,4):
     v=int.from_bytes(rom[i:i+4],"big")
     if v%2==0 and 0x200<=v<len(rom): seeds.add(v)
 seeds.update(traverse.DATA_RANGES_RESUME if hasattr(traverse,"DATA_RANGES_RESUME") else [0x139c2])
+for _cov in ["/data/data/com.termux/files/home/storage/AiAgent/mutant-league/scratch/cov-hockey.txt", "/data/data/com.termux/files/home/storage/AiAgent/mutant-league/scratch/cov-play.txt"]:
+    try:
+        _f = open(_cov)
+    except OSError:
+        continue
+    for _ln in _f:
+        _s = _ln.strip().split()
+        if len(_s) == 2:
+            try:
+                _a = int(_s[0], 16)
+            except ValueError:
+                continue
+            if 0x200 <= _a < len(rom):
+                seeds.add(_a)
 code=traverse.walk(rom,seeds)
 print("CODE_INSNS:",len(code),"SEEDS:",len(seeds))
 def sym(n):

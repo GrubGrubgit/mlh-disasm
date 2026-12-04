@@ -10,7 +10,7 @@ def load_names():
     for r in csv.DictReader(open(LABELS)):
         d[int(r["address"],16)]=r["name"]
     return d
-DATA_RANGES=[(0x139a8,0x139c2)]
+DATA_RANGES=[(0x139a8,0x139bc)]
 def in_data(a):
     for s,e in DATA_RANGES:
         if s<=a<e:
@@ -56,11 +56,22 @@ def walk(rom,seeds):
             ins=insns[0]
             if ins.mnemonic in ("dc.w","dc.l"):
                 break
-            clash=False
-            for b in range(cur,cur+ins.size):
-                if b in covered and covered[b]!=cur:
-                    clash=True;break
-            if clash: break
+            evicted=True
+            while evicted:
+                evicted=False
+                for b in range(cur,cur+ins.size):
+                    if b in covered and covered[b]!=cur:
+                        squat=covered[b]
+                        if cur in seeds and squat not in seeds:
+                            sqsz=code[squat].size
+                            del code[squat]
+                            for bb in range(squat,squat+sqsz):
+                                if covered.get(bb)==squat:
+                                    del covered[bb]
+                            evicted=True
+                        break
+            squat_at_cur=[b for b in range(cur,cur+ins.size) if b in covered and covered[b]!=cur]
+            if squat_at_cur: break
             for b in range(cur,cur+ins.size): covered[b]=cur
             code[cur]=ins
             mn=ins.mnemonic;op=ins.op_str
