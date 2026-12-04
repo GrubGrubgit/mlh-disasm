@@ -1,0 +1,199 @@
+address,size,name,comment,source,verified
+000690,6,forum_checksum_call,JSR $1FFD60 - ROM checksum check (verified bytes 4EB9 001F FD60); Game Genie master code patches this,https://forum.nhl94.com/index.php?/topic/20454-mutant-league-hockey-rom-hack-project/,
+00142A,10,dev_logo_map_params,"Developer logo's map_copy parameters (movem.w at $1476): $50 bytes a row, VRAM $F400 (window row 8), strides $80 / $50, 11 rows",own RE (plan 49),disasm $1476
+001D90,48,special_play_table,"12 longs: the special play handlers 0-11, jumped through by special_play_fire (team +$4A5)",own RE (plan 49),disasm $1D88
+0036A2,0,gg_final_scores_option,'Final scores' option,decoded Game Genie,
+003BF6,8,skull_rating_bonus,Per skull count: the bonus added to a rating by the team's skulls (team record +$B) in team_rating_avg,own RE (plan 49),disasm $3BEA
+004A38,0,gg_timeouts,Timeouts logic,decoded Game Genie,
+005352,0,puck_take_hand_over,"In `puck_take` (past `puck_explode`, which it jumps over): the hand-over on a pick-up, the CPU picker becoming the human",own RE (plan 49),disasm
+0067B2,138,rink_object_hooks,"23 kinds x 3 words, offsets from $67B2: spawn, update, pre-draw hook (rink_object_hook)",own RE (plan 49),disasm $685A
+007EAA,0,gg_goal_value_1pt,Immediate used for 1-point goals,decoded Game Genie,
+007ED0,0,gg_two_point_distance,2-point goal distance threshold,decoded Game Genie,
+007ED4,0,gg_two_point_add,2-point goal add instruction,decoded Game Genie,
+00A476,12,penalty_seconds_table,"Penalty seconds by period length row (`$FFB0E2`): minor 60 / 60 / 120, major 120 / 180 / 300 (6 words; penalty_seconds)",own RE (plan 49),disasm $A494
+00B132,4,player_state_celebrate_steps,"Player state $10's step table (word offsets from $B132): step 0 $B136, step 1 $B150 (was labelled as a function)",own RE (plan 11),disasm
+00F040,16,referee_anims,"Referee animation records (4 longs): `$213DC` standing, then the three hurt ones referee_hit picks by rng_range(1, 3)",own RE (plan 49),disasm $F024
+00F116,4,zamboni_frame_steps,"Zamboni x step per animation frame: 7, 0, 0, 19 px (negated heading left; zamboni_draw)",own RE (plan 49),disasm $F13A
+00FC84,60,phase_handlers,game_phase handlers 0-14 (longs; rink_phase_step pushes one and returns into it),own RE (plan 49),disasm $FC7C
+01143E,28,sp_figure_anims,"Screen 10: 7 animation pointers by species (record +7 & $F; 4-6 the same $1FDC0) for the highlighted player's figure (`$11316`, variant 4)",own RE (plan 49),disasm $113E0
+0114C2,10,taunt_anim_ids,"player_taunt_roll: a skater's taunt animation id by roll 0-4 (words $A, $11, $12, $E, $D)",own RE (plan 49),disasm $114F8
+0119FA,10,sp_pads_a_second,"Screen 10: by pad mode 0-4 (words) page A's second pad, a byte offset into $FFCA5A (newly pressed; OR'd with P1's): 1, 1, 3, 3, 3",own RE (plan 49),disasm $11A38
+011A04,10,sp_pads_b_first,"Screen 10: by pad mode 0-4 (words) page B's first pad offset into $FFCA5A, -1 none (the page idle): -1, 3, -1, 5, 5",own RE (plan 49),disasm $11A68
+011A0E,10,sp_pads_b_second,"Screen 10: by pad mode 0-4 (words) page B's second pad offset into $FFCA5A: -1, 3, -1, 5, 7",own RE (plan 49),disasm $11A7A
+0120DC,4,playoffs_name_views,"Playoffs: per bracket view 0-3 the byte offset into $1F170 of its name rows ($0E, $06, $00, $1A)",own RE (plan 49),disasm $120E6
+01346C,16,starfield_dir_y,Starfield: y velocity by direction (8 words); starfield_dir_x starts 4 bytes in (the two overlap),own RE (plan 49),disasm $134BE
+013470,16,starfield_dir_x,"Starfield: x velocity by direction (8 words: 100, 72, 0, -72, -100, -72, 0, 72), overlapping starfield_dir_y",own RE (plan 49),disasm $134B8
+0139A8,10,menu_row_up,"Main menu: the row above, by row (bytes; team A <-> team B, the stadium row below period length) - a table, was labelled as a function",own RE (plan 06),disasm; menu-cases
+0139B2,10,menu_row_down,"Main menu: the row below, by row (bytes) - a table, was labelled as a function",own RE (plan 06),disasm; menu-cases
+013A6C,5,menu_play_mode_screens,"Main menu Start: the next screen by play mode (bytes 3, 11, 11, 11, 2; a $FF pad follows); 3 in the attract demo",own RE (plan 49),disasm $13A5C
+015C90,0,z80_driver_blob,Length word ($0C2C) followed by the Z80 sound driver,own RE (plan 01),disasm $168E4
+0169D6,20,fm_note_fold,Note + transpose $6C-$7F folded onto $60-$6B (the top octave),own RE (plan 49),disasm $17720; docs/re/sound.md 7.4
+0169EA,384,fm_frequencies,96 longs: FM linear frequency of note index 0-95 (C0-B7) in block-0 F-number units,own RE (plan 49),disasm $16DAC; docs/re/sound.md 7.4
+0173CA,32,midi_handlers,"8 x (handler offset from $17356, data length) words by MIDI status kind (note off, note on, poly pressure, control, program, channel pressure, bend, system)",own RE (plan 49),disasm $17374; docs/re/sound.md 6.1
+018D8A,3634,team_table,"23 team records x $9E: +0 ptr first name word, +4 ptr second word, +$C ptr coach entry, +$10 ptr stadium record, +$14 3 special plays, +$80 colours",forum (as forum_team_table); own RE (plan 01),disasm $368A; harness
+01B668,0,forum_coach_ptrs,Coach pointer table (referenced from team records),forum,
+01B6B8,576,stadium_records,Variable-length stadium records in team order (layout in docs/re/rinks.md),forum (as forum_stadium_records); own RE (plan 01),harness test_stadiums.py (records chain exactly)
+01B8F8,12,net_style_table,Goal-net animation pointers by net style (stadium +5),own RE (plan 01),disasm $6D0
+01B904,36,faceoff_lineups,"9 pointers by faceoff spot (0 centre, 1-8 the circles) to a line-up record (5 distinct records follow at $1B928)",own RE (plan 49),disasm $B56 (lineup_place)
+01B928,360,faceoff_lineup_records,"5 line-up records of 72 bytes: 12 entries (6 positions, +6 for the team attacking down) of dx.w, dy.w, unused byte, facing byte; the goalie's entry is absolute",own RE (plan 49),disasm $B22; ROM bytes
+01BA90,22,stamina_damage_scale,11 words by STAMINA rating 0-10 (halved for enforcers): damage multiplier of player_damage,own RE (plan 49),disasm $BE2
+01BABA,84,title_band_records,"6 map_copy records of 14 bytes (row bytes, VRAM, dest stride, src stride, rows words + source map pointer): 2 fixed parts, then 4 cycling bands from $1BAD6",own RE (plan 49),"disasm $1168, $11AC"
+01BB0E,8,title_eye_sprite,"Left eye's x, y, depth, attr XOR words; the right eye reuses its y, depth and attr ($1BB10) with x from the code",own RE (plan 49),"disasm $12A8, $12C0"
+01BB16,8,title_drip_sprite,"Drip sprite's x, y, depth, attr XOR words",own RE (plan 49),disasm $1294
+01BB42,12,credits_end_sprite_a,"Last credits page, first sprite: x, y (sprite coordinates), depth, attr XOR words + frame pointer",own RE (plan 49),disasm $FB8
+01BB4E,12,credits_end_sprite_b,"Last credits page, second sprite (read at $1BB4E + $1BB5A[d4]): same layout as credits_end_sprite_a",own RE (plan 49),disasm $FD0
+01BB5A,2,credits_end_sprite_offsets,"Word offsets from $1BB4E to the second sprite record, by the caller's d4 (only entry 0 seen; the page pointers follow)",own RE (plan 49),disasm $FD0
+01BBCE,16,defence_goalie_boxes,"Defence target boxes when our goalie carries: 2 records of x lo, x hi, y lo, y hi words, by goalie record +7 high nibble eor (role - 3)",own RE (plan 49),disasm $158C
+01BBDE,16,button_ctx_faceoff,"Button context for phases 1 / 9 (faceoff): 8 entries by pressed A/B/C combination of (bit byte, byte offset into button_entries)",own RE (plan 49),disasm $1AEC (human_context)
+01BBEE,16,button_ctx_carrier,Button context for the puck carrier: same layout as button_ctx_faceoff,own RE (plan 49),disasm $1B1C (human_context)
+01BBFE,16,button_ctx_free,Button context for a skater without the puck: same layout as button_ctx_faceoff,own RE (plan 49),disasm $1B02 (human_context)
+01BC0E,16,button_ctx_goalie,Button context for the goalie: same layout as button_ctx_faceoff,own RE (plan 49),disasm $1ADE (human_context)
+01BC1E,72,button_entries,"12 entries of 3 words: hold threshold (ticks, 0 = no hold), tap action, hold action (offsets from button_actions $1B24)",own RE (plan 49),disasm $1A52-$1AB8 (skater_buttons)
+01BC66,84,player_state_tables,21 pointers by player state (+$70) to word tables of substate (+$71) handler offsets,own RE (plan 49),disasm $2060 (player_state_step)
+01BCBA,80,screen_table,"20 longword pointers to screen handlers, indexed by screen ID",own RE (plan 01),disasm $209E; 20 pointers (plan 49)
+01BD0A,128,default_palette,Default 4-line palette that screen_palette starts from,own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BD2A,32,team_line_base,Line team_line starts from for style 1 (= default palette line 1),own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BD4A,32,team_line_plain,Line team_line uses for style 2 (= default palette line 2),own RE (plan 03),disasm
+01BD8A,32,rink_line3_palette,16 colours faded into palette line 3 on the rink and the instant replay,own RE (plan 49),"disasm $FAFC, $FC1A (fade_in_start)"
+01BE0A,12,menu_line_table,3 pointers to main-menu line 3 palettes (cycled),own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BE16,32,sp_line3_palette,16 colours faded into palette line 3 on the special plays screen (10),own RE (plan 49),disasm $108D8 (fade_in_start)
+01BE36,24,ice_palette_table,6 pointers to 16-colour rink palettes (stadium +4); 0/1 and 3/5 point to the same data,own RE (plan 01),disasm $218C
+01BE4E,12,colour_pairs,"Colour pairs for colours 1/10 of lines 1-2: default, NTSC, PAL (regional on flagged screens)",own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BE5A,20,colour_pair_flags,Per screen ID: 1 = use the regional colour pair,own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BE6E,18,panel_colours,Fixed colours of a panel line (2 + 7 around the 7 team colours),own RE (plan 03),disasm; harness assets trace + test_gfx_original.py
+01BFCA,6,clock_time_pos,"Game clock text: x, y (cells), attr words",own RE (plan 49),"disasm $260A, $26C2"
+01BFD0,6,clock_pp_time_pos,"Power-play clock text: x, y (cells), attr words",own RE (plan 49),"disasm $25D4, $2696"
+01BFD6,6,clock_period_pos,"Period text: x, y (cells), attr words",own RE (plan 49),"disasm $2798, $27A2"
+01BFDC,8,clock_period_suffixes,4 two-character suffixes of the period text by period 0-3,own RE (plan 49),disasm $277A (clock_period_text)
+01BFE4,6,clock_pp_mark_pos,"Power-play mark (glyph pair): x, y (cells), attr words",own RE (plan 49),disasm $27AC
+01BFFE,24,team_pad_slots,By pad_mode 0-5: team A's then team B's two pad slot bytes (team +$66/+$67; $FF none),own RE (plan 49),disasm $3728
+01C016,52,ai_phase_handlers,"13 pointers by game phase ($C60A) to the CPU team's think routine (ai_think, jsr); phases 13+ would read on into ai_role_routines",own RE (plan 49),disasm $3C20; docs/re/ai.md 18
+01C04A,20,ai_role_routines,"5 pointers by role (+$6A) to the routine of a skater neither carrying nor chasing: centre, wing x2, defence x2 (ai_open_play)",own RE (plan 49),disasm $3CCC; docs/re/ai.md 18
+01C05E,192,ai_roles_by_mask,"32 x 6 bytes by on-ice position mask & $1F: role byte per position (+$69, $3EB0) and byte 5 the team's strength key (+$4A8)",own RE (plan 49),disasm $3EB0
+01C11E,12,ai_faceoff_rolls,"3 x (threshold.w, state.w): the faceoff's nearest skater walks its rng_next draw down the thresholds to pick a state (ai_faceoff)",own RE (plan 49),disasm $3D0A
+01C12A,40,ai_wing_boxes,"5 x 4 words by zone (+$2C): x lo, x hi, y lo, y hi of the wing's target box, for the right wing attacking up (ai_wing)",own RE (plan 49),disasm $3F1C; docs/re/ai.md 18
+01C15A,10,weapon_reach,"5 words by weapon (+$6D): how close a skater must get before swinging it (human_punch_search, $430E)",own RE (plan 49),disasm $42A0
+01C190,10,setup_boot_defaults,"5 words of setup bytes (teams, pads, play mode, period, stadium, options) that setup_defaults loads at boot; the demo's own follow at $1C19A",own RE (plan 49),disasm $458E; docs/re/title.md
+01C1A4,23,team_menu_order,23 bytes by menu position: the team id the team rows show there ($4620),own RE (plan 49),disasm $4620; docs/re/menus.md
+01C1BB,23,team_menu_position,"23 bytes by team id: its menu position (the inverse of team_menu_order, $4606)",own RE (plan 49),disasm $4606; docs/re/menus.md
+01C1D2,3,period_length_table,Period lengths in minutes by the setup's period-length index (read by `$45F0`),decoded Game Genie; own RE (plan 49),disasm $45F0
+01C1D6,32,shot_aim_x,16 words by held d-pad nibble: x offset of a human shot's aim point at the net (puck_shoot),own RE (plan 49),disasm $4882; docs/re/puck.md
+01C1F6,32,shot_aim_lift,16 words by held d-pad nibble: a human shot's starting vertical speed (puck_shoot),own RE (plan 49),disasm $488C; docs/re/puck.md
+01C216,22,shot_power,11 words by averaged POWER rating 0-10: shot speed before the slap shot bonus (puck_shoot),own RE (plan 49),disasm $47B4; docs/re/puck.md
+01C24C,12,pause_pad_counts,6 words by pad mode ($FFB0E0): how many pads pause_menu polls for Start,own RE (plan 49),disasm $48FC
+01C258,12,pause_team_split,"6 words by pad mode: a pad below this number pauses for team A, else team B (pause_menu)",own RE (plan 49),disasm $4932
+01C48C,28,species_anim_lists,7 pointers by species (player record +7 & $F) to that species' list of animations by animation id (player_anim_record),own RE (plan 49),disasm $4ABE
+01C574,24,crowd_throw_weights,"12 weights for the kind of item the crowd throws, kinds 12-23 (/65536; the last takes the rest): 0 for 13, 14 and 22, which are never thrown",own RE (plan 01),disasm $5B38; GPGX (plan 51)
+01C58C,8,faceoff_drop_params,"4 words of motion parameters (gravity, restitution, two frictions) for the faceoff's falling puck (puck_faceoff_drop)",own RE (plan 49),disasm $5E36; docs/re/puck.md
+01C5C2,20,marker_crossbones,"5 animation pointers by plate slot + 1: crossbones marker of the CPU carrier, then pads 1-4 (marker_draw)",own RE (plan 49),disasm $622E; docs/re/rink.md
+01C626,138,rink_object_kinds,"23 x (animation.l, attr.w) by rink object kind - 1: its animation at spawn and sprite attr (rink_object_spawn, rink_object_draw); kinds 2, 5, 13 and 14 have animation 0: leftovers nothing spawns (plan 51)",own RE (plan 49),disasm $6712 $6772; docs/re/rink-pass.md
+01C6B0,12,shark_oscillator_init,"2 x 3 words (amplitude, rate, phase): x and y oscillators the shark spawn copies into shark_oscillators ($686C)",own RE (plan 49),disasm $687C
+01C6BC,8,check_anims,"4 words by direction of the victim / 2 ($6CA2): the checker's animation, -1 for none (player state 8)",own RE (plan 49),disasm $6B30; docs/re/ai.md 18
+01C6C4,10,check_damage,5 words by Death Index ($FFB0E7): multiplier of a check's or slash's damage,own RE (plan 49),disasm $6BA2; docs/re/players.md
+01C74A,12,net_sizes,"3 x (half width.w, back y.w) by net style: the box where a net stops the puck and players (collide_net, rink_net_hit, puck_nets)",own RE (plan 49),disasm $74F2 $795C $7C5C; docs/re/rink-pass.md
+01C77E,160,corner_far_limits,"80 words by |y| - 298: x limit of the far (top) rounded corners; collide_corner reads rows 298-371 plus two rows of look-ahead (76 words), the rest repeats the last limit",own RE (plan 49),disasm $8066
+01C81E,112,corner_near_limits,"56 words by y - 324: x limit of the near (bottom) rounded corners; collide_corner reads rows 324-371 plus two rows of look-ahead (50 words), the rest repeats the last limit",own RE (plan 49),disasm $8066
+01C88E,32,hazard_boxes,"4 x (frame.l, half width.w, half height.w) by in-ice hazard kind - 1: its drawn frame and box ($81E2)",own RE (plan 49),disasm $81E2; docs/re/ai.md 18
+01C8AE,22,dive_speeds,11 words by SPEED rating (record +$A & $F): launch speed of a dive ($827C),own RE (plan 49),disasm $827C; docs/re/players.md
+01C8CC,10,impale_damage,"5 words by Death Index ($FFB0E7): damage of a skater impaled on spikes, << 16 (player state 17)",own RE (plan 49),disasm $852E; docs/re/players.md
+01C8D6,16,ai_attack_points,"4 x (x, y) words: points the CPU carrier skates to, one drawn by rng & $C (ai_carrier)",own RE (plan 49),disasm $859A; docs/re/ai.md 18
+01C8F8,30,scoreboard_plane_fills,"3 x 5 words (tile, x, y, w, h): the plane B fills scoreboard_backdrop makes",own RE (plan 49),disasm $9064
+01C968,10,scoreboard_start_screens,5 words by screen - 12: the screen Start leads to from scoreboard screens 12-16 (scoreboard_menu_input),own RE (plan 49),disasm $8E94; docs/re/screens.md
+01C9EE,10,replay_widget_copy,"5 words (row bytes, VRAM address, destination stride, source stride, rows) of the replay widget's map copy (instant_replay_player)",own RE (plan 49),disasm $9DE2; docs/re/replay.md
+01CA0E,64,penalty_name_ptrs,"16 pointers to penalty names by penalty code -11..4 (code 0 a null), indexed from $1CA3A + 4 * code ($A49A)",own RE (plan 49),disasm $A49A; docs/re/penalties.md
+01CA72,40,ai_centre_boxes,"5 x 4 words by zone (+$2C): x lo, x hi, y lo, y hi of the centre's target box, attacking up (ai_centre)",own RE (plan 49),disasm $AAB0; docs/re/ai.md 18
+01CA9A,36,faceoff_spots,"9 x (x, y) words: faceoff spot 0 centre, 1-8 the circles; phase_nearest_spot reads spots 1-8 from $1CA9E as one pair per quadrant",own RE (plan 49),disasm $AB3E $ABFC $AF20
+01CAE6,40,overlay_anims,"5 x (animation.l, x.w, y.w): screen overlays set up by $AF74 / match_portrait (entry 1 the faceoff portrait, entry 4 the stoppage icon)",own RE (plan 49),disasm $AF62
+01CB20,32,hazard_name_ptrs,"8 pointers to the hazard names, in hazard-mask bit order",own RE (plan 01),disasm $B43C
+01CC20,12,portrait_none,"Portrait data for no player record (the referee): two animations, voice sound, empty (frame, sound) list ($FFFF) (portrait_data)",own RE (plan 49),disasm $B6C6; docs/re/menus.md
+01CC2C,60,star_portraits,"6 x (player record.l, portrait data.l, quote set.w): the star players' own portraits (star_entry)",own RE (plan 49),disasm $B670; docs/re/menus.md
+01CC68,42,species_portraits,"7 x (portrait data.l, quote set.w) by species (player record +7 & $F): portrait of a player without one of his own (portrait_data)",own RE (plan 49),disasm $B6A2
+01CCA2,28,coach_portrait_default,"Portrait data (two animations, voice, (frame, sound) pairs to $FFFF) of a coach missing from coach_portraits; several listed coaches share it",own RE (plan 49),disasm $B6EE
+01CD26,200,coach_portraits,"20 x (coach record.l, portrait data.l, quote set.w): the coaches' portraits (coach_portrait_set)",own RE (plan 49),disasm $B6D2
+01CDF6,8,coach_portrait_borders,2 frame pointers by coach portrait size - 1: its border (coach_portrait_draw; size 0 has none),own RE (plan 49),disasm $B70C
+01CF96,18,game_stats_title_text,"draw_text arguments of the game stats title: x, y, attr words, then text, plane, font longs; the plane long is reread for the team names (game_stats_title)",own RE (plan 49),disasm $CD36
+01CFFC,84,game_stats_rows,"14 x (label.l, team offset.w): the game stats rows; offset 0 runs the next of game_stats_formatters, a negative offset ends the table (game_stats_team_names)",own RE (plan 49),disasm $CDEA
+01D050,16,game_stats_formatters,"4 routine pointers, in turn, for the game stats rows whose team offset is 0 (game_stats_team_names)",own RE (plan 49),disasm $CE2A
+01D060,18,game_stats_layout,"Plane layout record ($4BE6: plane A, plane B and window set-up) of the game stats screen (game_stats_setup, game_stats_cleanup)",own RE (plan 49),disasm $D086 $4BE6
+01D0CE,20,player_stats_page_routines,"5 routine pointers by player stats page ($FFC400), jumped to by $D5A6",own RE (plan 49),disasm $D5A6
+01D0E2,18,player_stats_layout,"Plane layout record ($4BE6) of the player stats screen (player_stats_setup, player_stats_cleanup)",own RE (plan 49),disasm $D75E
+01D140,6,fighter_side_a,"3 words for team A's fighter: sprite attr, start x, walk-in velocity (fighter_init)",own RE (plan 49),disasm $DCA8 $DD0E
+01D146,6,fighter_side_b,"3 words for team B's fighter: sprite attr, start x, walk-in velocity (fighter_init)",own RE (plan 49),disasm $DCBA $DD0E
+01D178,28,fighter_state_routines,"7 routine pointers by fighter state (+$3C, 0-$18 in steps of 4): the state's routine, called each pass by $DE0A before the walk ($E0A0)",own RE (plan 49),disasm $DE0A $DE24
+01D194,8,fight_hit_sounds,4 sound ids by rng & 6: the sound of a landed punch (fight_land_punch),own RE (plan 49),disasm $DF72
+01D19C,64,fighter_move_routines,"16 routine pointers by held d-pad nibble: the fighter's move for it (fighter_move, jmp)",own RE (plan 49),disasm $E0D2
+01D1F4,22,fight_ai_punch_odds,11 words by rating: a CPU fighter near the other (who is at most blocking) punches when its rng_next draw is below this (CPU fight routine $E15C),own RE (plan 49),disasm $E1EE; docs/re/fight.md
+01D20A,22,fight_ai_block_odds,11 words by rating: a CPU fighter near a punching other holds A (a block that has no effect) when its rng_next draw is below this (CPU fight routine $E15C),own RE (plan 49),disasm $E1D4; docs/re/fight.md
+01D220,22,fight_anim_speeds,11 words by rating: animation speed factor (/256) for the fighter's states (fighter_set_state),own RE (plan 49),disasm $DEA4
+01D27C,96,fight_card_labels,"12 x (x.w, y.w, string.l): the fight card's 4 labels, then 4 rows of 2 lines one of which rng_range(0, 3) picks (fight_card)",own RE (plan 49),disasm $E3A8
+01D2DC,40,msg_state_routines,"10 routine pointers by message scoreboard state ($FFFFF2), jumped to by $E9B8",own RE (plan 49),disasm $E9B8; docs/re/scoreboards.md
+01D304,8,box_entry_y_b,"4 words by penalty box entry: team B's y of the box display, also the |y| where a boxed player's walk ends (msg_state_to_box); box_display_draw reads entries 0-2",own RE (plan 49),disasm $EAD2 $EDD8
+01D30C,8,box_entry_y_a,4 words by penalty box entry: team A's y of the box display; box_display_draw reads entries 0-2,own RE (plan 49),disasm $EDD8
+01D31C,200,message_panel_tiles,"4 variants x 5 row kinds x 5 tile words: the message panel's rows (top, edges, middle, bottom); two parity bits of the panel's size pick the variant (message_panel_step)",own RE (plan 49),disasm $EEC6
+01D3E4,32,zamboni_debris_anims,8 animation pointers picked by (rng & $1C) / 4: the debris a zamboni leaves (zamboni_debris_init),own RE (plan 49),disasm $F092
+01D404,56,quote_categories,14 pointers by quote category to its table of quote sets by group (quote_pick),own RE (plan 49),disasm $F420; docs/re/menus.md
+01E9D8,24,special_play_cpu_odds,12 words by special play 0-11: the CPU arms the play when rng_next < the word,own RE (plan 49),disasm $F692
+01E9F0,18,rink_layout,"Plane layout record for $4BE6: plane A, plane B, window (VRAM.w, width.b, height.b each), sprite table and hscroll VRAM words, two bytes",own RE (plan 49),"disasm $F7FC, $F868; $4BE6"
+01EA02,8,speech_box_rect,"Rink coach speech box: x, y, width, height words (cells)",own RE (plan 49),"disasm $10318, $103F2"
+01F05C,32,sp_position_names,"8 string pointers: the six positions, none (0), the special play item",own RE (plan 49),"disasm $10D3E, $118A2"
+01F07C,48,special_play_names,12 string pointers to the special play names by play number 0-11,own RE (plan 49),"disasm $10F1E, $117D8"
+01F0AC,18,sp_button_pieces,"3 sprite pieces of 6 bytes (x, y, size, attr bytes, tile word) for the A, B, C buttons",own RE (plan 49),disasm $10F5E-$10F7A
+01F0BE,18,sp_layout,Plane layout record for $4BE6 (special plays screen): same layout as rink_layout,own RE (plan 49),"disasm $1084A, $10944"
+01F158,24,playoffs_box_offsets,"Playoffs screen: the views' lists of box offsets in bytes (row x 128), each ended by a smaller value; `playoffs_view_boxes` points into them",own RE (plan 49),ROM bytes ($1F1A0's pointers $1F158 / $1F15A / $1F15E / $1F166)
+01F170,48,playoffs_name_rows,"Per bracket view (offset from $120DC[view]): team A side list and team B side list RAM words, then name row words until a negative word",own RE (plan 49),disasm $120EA-$12168
+01F1A0,32,playoffs_view_boxes,"4 views x (pointer to the box row-offset list, pointer to the column draw routine)",own RE (plan 49),disasm $11E14
+01F1C0,8,playoffs_round_game,By round 0-3: RAM word address of the round's pair of teams in the bracket lists,own RE (plan 49),disasm $11B4E
+01F2A2,72,panel_record_a,Main menu team A panel record copied to $FFC842 (layout in docs/re/menus.md),own RE (plan 49),"disasm $12C5E, $12AEE"
+01F2EA,72,panel_record_b,Main menu team B panel record copied to $FFC8B0,own RE (plan 49),"disasm $12C6C, $12AEE"
+01F46A,36,stadium_row_record,"Main menu stadium row record (36 bytes, copied to $FFC7D0; layout in docs/re/menus.md)",own RE (plan 49),disasm $13738
+01F4FA,40,main_menu_rows,"10 pointers to the main menu's row records by row (0: none, row 6 the RAM copy)",own RE (plan 49),"disasm $13756, $13792"
+01F522,46,conf0_team_order,"Playoff team B steps in conference 0 (teams 0-9): next team by value (23 bytes), then previous (23 bytes)",own RE (plan 49),disasm $1302E
+01F550,46,conf1_team_order,Playoff team B steps in conference 1 (teams 10-19): same layout as conf0_team_order,own RE (plan 49),disasm $13016
+01F5C6,82,voice_instruments,41 instrument words of sound ids $12-$3A (negative: none),own RE (plan 49),disasm $13D34; docs/re/sound.md 3
+01F628,130,sine_quarter_wave,65 words: a quarter sine wave 0..$7FFF (index 0-64),own RE (plan 49),disasm $14228
+01F6AA,62,atan_ratio_tree,31 ratio words searched as a 5-level binary tree by angle ($14290),own RE (plan 49),disasm $142BA-$14322
+01F70E,16,sprite_size_tiles,Tiles per sprite size code,own RE (plan 03),disasm $156A4
+01F71E,32,sprite_size_width,Width in pixels per sprite size code (hflip mirroring),own RE (plan 03),disasm $156E0
+01F73E,32,sprite_size_height,Height in pixels per sprite size code (vflip mirroring),own RE (plan 03),disasm $1570C
+01F958,426,font_dark,"Font: baseline, space width, char map offset, glyph count words, 54 glyph pieces, char map ($21-$7E)",own RE (plan 49),ROM header (char map end = $1FB02); harness catalogue
+01FB02,6,speech_tail_piece,"Sprite piece of the speech bubble's tail (x, y, size, attr bytes, tile word)",own RE (plan 49),"disasm $BD3E, $10350"
+020BD2,22,fight_floor_blood_anim,"Animation record (6 frames, 1 variant; frames at $20ADC): the fight's blood from the ice",own RE (plan 49),disasm $E046
+0213DC,12,referee_anim,"Animation record (1 frame, 1 variant; frames at $21304): the referee standing",own RE (plan 49),disasm $EF70; harness catalogue
+02154A,16,fight_hit_spray_anim,"Animation record (3 frames, 1 variant; frames at $21520): the fight's hit spray",own RE (plan 49),disasm $DE68
+022894,16,fight_knockdown_anim,"Animation record (3 frames, 1 variant; frames at $22840): a knocked-down fighter's second animation",own RE (plan 49),disasm $DE2E; harness catalogue
+022B2A,20,fire_loop_anim,"Animation record (5 frames, loops; frames at $22AF0): a rink fire after its first burst",own RE (plan 49),disasm $6948; harness catalogue
+022BEC,378,font_heading,"Font: header words, 46 glyph pieces, char map ($21-$7E)",own RE (plan 49),ROM header (char map end); harness catalogue
+022D66,378,font_score,"Font (scoreboard scores, fight result, penalty name): header words, 46 glyph pieces, char map",own RE (plan 49),ROM header (char map end); harness catalogue
+022EE0,378,font_title,"Font: header words, 46 glyph pieces, char map ($21-$7E)",own RE (plan 49),ROM header (char map end); harness catalogue
+023316,2252,sp_backdrop_picture,"Picture: tiles.l, VRAM base, count, width 40, height 28, map; its 70 tiles at $23C56",own RE (plan 49),disasm $10938; harness catalogue
+023BE6,112,sp_portrait_frame_map,"7 x 8 name-table words (the coach portrait frame), after a width, height word pair at $23BE2",own RE (plan 49),disasm $11610
+024516,14,sp_health_bar_frame,Sprite frame (piece count + 2 pieces): a roster candidate's health bar,own RE (plan 49),disasm $10CE4 (draw_frame)
+0246FA,396,font_big,"Font (sprite letters): header words, 49 glyph pieces, char map ($21-$7E)",own RE (plan 49),ROM header (char map end); harness catalogue
+024886,0,forum_logo_descriptors,Team logo descriptors (6x4 tiles),forum,
+024CFC,14476,rink_picture,"Picture: tiles.l, VRAM base, count, width 64, height 113, map ($24D08); its 990 tiles at $28588",own RE (plan 49),disasm $F7F6; harness catalogue
+036C64,32,title_palette_0,"The title's palette line 0, loaded as it is (also the pause menu's)",own RE (plan 49),docs/re/graphics.md; screen-check (MwScreenPalettes)
+036C84,32,title_palette_1,"The title's palette line 1, loaded as it is (also the pause menu's)",own RE (plan 49),docs/re/graphics.md; screen-check (MwScreenPalettes)
+036CA4,1580,playoffs_picture,"Picture: header, width 28, height 28, map; its 311 tiles at $372D0",own RE (plan 49),disasm $11CEA; harness catalogue
+03BF7A,32,dev_logo_palette,"The developer logo's palette (line 2), loaded as it is",own RE (plan 49),docs/re/graphics.md; screen-check (MwScreenPalettes)
+03C042,22,impale_drops_anim,"Animation record (6 frames, loops; frames at $3BF9A): the impaled overlay, species other than 1 and 2",own RE (plan 49),"disasm $AE6, $56CE"
+03C058,22,impale_oil_anim,"Animation record (6 frames, loops; frames at $3BFEE): the impaled overlay of species 2",own RE (plan 49),disasm $AFE
+03C264,652,message_panel_picture,"Picture: header, width 40, height 8, map; its 28 tiles at $3C4F0",own RE (plan 49),ROM pointer $1C924 (panels by screen); harness catalogue
+03E110,24,robot_portrait_expression_anim,"Animation record (7 frames, plays once; frames at $3DFF2): species 2's portrait record $1CBE0 expression animation (mode 1)",own RE (plan 49),disasm $B550 (portrait_start); ROM $1CC74
+03F2FC,42,skater_killed_anim,"Animation record (9 frames, 8 variants; frames at $3F218): skater animation 33 of species 0/1, also the referee's knock-down",own RE (plan 49),disasm $EFEE; ROM list $1C264
+03F460,1372,scoreboard_picture,"Picture: header, width 40, height 16, map ($3F46C) plus a 17th map row read by $1C916; its 245 tiles at $3F9BC",own RE (plan 49),disasm $9080; ROM $1C916
+041BF2,1292,menu_picture,"Picture (main menu backdrop): header, width 40, height 16, map; its 221 tiles at $420FE",own RE (plan 49),disasm $12C4C; harness catalogue
+043D2E,48,skater_fall_through_anim,"Animation record (4 frames, 8 variants, 3 lists; frames at $43C9E): skater animation 34 of species 0/1",own RE (plan 49),ROM list $1C264; harness catalogue
+0447F4,432,font_light,"Font: header words, 55 glyph pieces, char map ($21-$7E)",own RE (plan 49),ROM header (char map end); harness catalogue
+04546C,2060,starfield_picture,"Picture: header, width 32, height 32, map; its 342 tiles at $45C78",own RE (plan 49),disasm $12B9A; harness catalogue
+049136,90,clock_widget_map,"9 x 5 name-table words, row stride 18 (clock / replay widget); $49138 (7 x 2 from +2) is the password screen's map",own RE (plan 49),"disasm $25F0, $9DEC"
+049ACE,120,celebrate_anim_pal,"Animation record (48 frames, 8 variants; frames at $499DA): species 3 skater animation 25 on PAL consoles",own RE (plan 49),disasm $4AF6
+049DD2,128,celebrate_anim,"Animation record (52 frames, 8 variants; frames at $49C3E): species 3 skater animation 25 (NTSC)",own RE (plan 49),disasm $4AE2; ROM list $1C37C
+04A066,732,menu_panel_picture,"Picture (menu panel / line-up display): header, width 40, height 9, map; its 106 tiles at $4A342",own RE (plan 49),disasm $1092C; harness catalogue
+04B70E,34,title_eye_anim,"Animation record (12 frames, loops; frames at $4B6AE): the title screen's eye",own RE (plan 49),disasm $11EC; harness catalogue
+04CACC,234,font_plate,"Font of the rink info plates' glyphs: header words, 22 glyph pieces, char map",own RE (plan 49),disasm $63A6; ROM header (char map end)
+04CEB2,28,zamboni_whip_anim,"Animation record (9 frames, 1 variant; frames at $4CDFA): the Zamboni rider's whip (screen 14)",own RE (plan 49),disasm $F1BA; harness catalogue
+050D2D,34,quote_fallback_text,Zero-terminated quote used when a quote category has no strings,own RE (plan 49),disasm $F442
+06251D,9,faceoff_banner_text,Zero-terminated FACE OFF banner line; its terminator at $62525 is read as the empty second line (whose draw $10280 skips),own RE (plan 49),"disasm $10252, $10270"
+062526,7,faceoff_banner_cut_line,"Unused: the tail (ISSING and its terminator) of a cut second banner line, MISSING, whose M the FACE OFF line's terminator overwrote; an earlier out-of-play banner",own RE (plan 51),GPGX: phase 14 shows FACE OFF and an empty second line
+0C9540,0,forum_logo_tiles,Uncompressed 4bpp logo tiles (approx. start),forum,
+1FFD60,0,forum_checksum_routine,Target of the checksum JSR,forum + verified,
