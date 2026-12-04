@@ -10,6 +10,12 @@ def load_names():
     for r in csv.DictReader(open(LABELS)):
         d[int(r["address"],16)]=r["name"]
     return d
+DATA_RANGES=[(0x139a8,0x139c2)]
+def in_data(a):
+    for s,e in DATA_RANGES:
+        if s<=a<e:
+            return True
+    return False
 def pc_target(addr,size,raw,opstr,mnem):
     import struct as st
     ismovem=mnem.split(".")[0]=="movem"
@@ -43,6 +49,7 @@ def walk(rom,seeds):
         cur=pc
         while True:
             if cur in code or cur<0 or cur>=len(rom): break
+            if in_data(cur): break
             try: insns=list(md.disasm(rom[cur:cur+16],cur,1))
             except Exception: break
             if not insns: break

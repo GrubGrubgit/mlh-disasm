@@ -7,6 +7,7 @@ seeds=set(a for a in names if a>=0x200)
 for i in range(0,0x100,4):
     v=int.from_bytes(rom[i:i+4],"big")
     if v%2==0 and 0x200<=v<len(rom): seeds.add(v)
+seeds.update(traverse.DATA_RANGES_RESUME if hasattr(traverse,"DATA_RANGES_RESUME") else [0x139c2])
 code=traverse.walk(rom,seeds)
 print("CODE_INSNS:",len(code),"SEEDS:",len(seeds))
 def sym(n):
