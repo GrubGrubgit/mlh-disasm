@@ -11,6 +11,7 @@ def load_names():
         d[int(r["address"],16)]=r["name"]
     return d
 DATA_RANGES=[(0x139a8,0x139bc)]
+DATA_RANGES_RESUME=[0x139c2,0x140dc]
 def in_data(a):
     for s,e in DATA_RANGES:
         if s<=a<e:
