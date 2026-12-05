@@ -19,10 +19,16 @@ def in_data(a):
     return False
 def pc_target(addr,size,raw,opstr,mnem):
     import struct as st
-    ismovem=mnem.split(".")[0]=="movem"
-    if ismovem and "(pc)" in opstr:
+    import re as _re
+    if "(pc)" in opstr and not _re.search(r"\(pc,[da]", opstr):
+        # d16(PC): displacement is the last extension word; base is the
+        # disp-word address (jmp bytes 4efaf1ce at 0x11796 -> $10966).
+        # movem has a mask word before the disp, so its base is addr+4
+        # (BlastEm 68kinst.c adjusts movem disp +2; vasm gate confirms).
         d=st.unpack(">h",raw[-2:])[0]
-        return addr+4+d
+        if mnem.split(".")[0]=="movem":
+            return addr+4+d
+        return addr+2+d
     return None
 def pctext(addr,size,raw,opstr,mnem=""):
     import re
