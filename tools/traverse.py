@@ -75,7 +75,7 @@ def walk(rom,seeds):
             if squat_at_cur: break
             for b in range(cur,cur+ins.size): covered[b]=cur
             code[cur]=ins
-            mn=ins.mnemonic;op=ins.op_str
+            mn=ins.mnemonic.split('.')[0];op=ins.op_str
             nxt=cur+ins.size
             if mn in ("rts","rte","rtr","trapv","illegal"):
                 break
